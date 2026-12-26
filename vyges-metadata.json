@@ -9,7 +9,7 @@
   "owner": "Vyges Inc.",
   "maturity": "development",
   "created": "2026-03-28T01:33:54Z",
-  "updated": "2026-06-09T21:37:12Z",
+  "updated": "2026-12-26T08:02:52Z",
   "target": [
     "asic",
     "fpga"
@@ -139,5 +139,15 @@
   "branding": {
     "display_name": "GPIO"
   },
-  "top_module": "gpio_lite"
+  "top_module": "gpio_lite",
+  "clock_domains": [
+    {
+      "name": "clk_i",
+      "clock": "clk_i",
+      "reset": "rst_ni",
+      "reset_polarity": "active_low",
+      "reset_style": "asynchronous",
+      "primary": true
+    }
+  ]
 }
