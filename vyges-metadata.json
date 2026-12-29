@@ -9,7 +9,7 @@
   "owner": "Vyges Inc.",
   "maturity": "development",
   "created": "2026-03-28T01:33:54Z",
-  "updated": "2026-12-26T08:02:52Z",
+  "updated": "2026-12-29T08:24:54Z",
   "target": [
     "asic",
     "fpga"
@@ -34,9 +34,10 @@
     },
     {
       "type": "interrupt",
-      "name": "intr",
-      "protocol": "custom",
-      "role": "master",
+      "port": "intr_gpio_o",
+      "direction": "output",
+      "width": 1,
+      "protocol": "level",
       "description": "Interrupt output (active high, level)"
     },
     {
