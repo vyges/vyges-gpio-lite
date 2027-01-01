@@ -217,7 +217,9 @@ module gpio_lite
     end else if (tl_a_ready) begin
       rsp_valid_q  <= tl_req;
       rsp_we_q     <= tl_we || tl_illegal;   // AccessAck
-      rsp_data_q   <= rdata;
+      // A write is answered with data 0: bus FIFOs clear the data of an AccessAck
+      // and keep its check bits, so any other data would arrive with wrong ones.
+      rsp_data_q   <= (tl_we || tl_illegal) ? 32'h0 : rdata;
       rsp_source_q <= tl_i.a_source;
       rsp_size_q   <= tl_i.a_size;
       rsp_error_q  <= !reg_mapped || tl_illegal;
