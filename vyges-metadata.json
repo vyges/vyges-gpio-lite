@@ -9,7 +9,7 @@
   "owner": "Vyges Inc.",
   "maturity": "development",
   "created": "2026-03-28T01:33:54Z",
-  "updated": "2026-12-29T08:24:54Z",
+  "updated": "2027-01-01T18:21:46Z",
   "target": [
     "asic",
     "fpga"
@@ -62,57 +62,158 @@
   "registers": [
     {
       "name": "DATA_OUT",
-      "offset": "0x00",
+      "offset": "0x000",
       "access": "RW",
-      "description": "Output data register"
+      "description": "Output data, one bit per pin",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "PINS",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0"
+        }
+      ]
     },
     {
       "name": "DATA_IN",
-      "offset": "0x04",
+      "offset": "0x004",
       "access": "RO",
-      "description": "Input data (2-FF synchronized)"
+      "description": "Input data, one bit per pin, synchronized with two flip-flops",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "PINS",
+          "lsb": 0,
+          "width": 32,
+          "access": "RO",
+          "reset": "0x0"
+        }
+      ]
     },
     {
       "name": "DIR",
-      "offset": "0x08",
+      "offset": "0x008",
       "access": "RW",
-      "description": "Direction: 1=output, 0=input"
+      "description": "Direction per pin: 1 output, 0 input",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "PINS",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0"
+        }
+      ]
     },
     {
       "name": "INTR_EN",
-      "offset": "0x0C",
+      "offset": "0x00C",
       "access": "RW",
-      "description": "Interrupt enable per pin"
+      "description": "Interrupt enable per pin",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "PINS",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0"
+        }
+      ]
     },
     {
       "name": "INTR_RISE",
-      "offset": "0x10",
+      "offset": "0x010",
       "access": "RW",
-      "description": "Rising-edge interrupt enable per pin"
+      "description": "Rising edge interrupt enable per pin",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "PINS",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0"
+        }
+      ]
     },
     {
       "name": "INTR_FALL",
-      "offset": "0x14",
+      "offset": "0x014",
       "access": "RW",
-      "description": "Falling-edge interrupt enable per pin"
+      "description": "Falling edge interrupt enable per pin",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "PINS",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0"
+        }
+      ]
     },
     {
       "name": "INTR_ST",
-      "offset": "0x18",
+      "offset": "0x018",
       "access": "W1C",
-      "description": "Interrupt status (write-1-to-clear)"
+      "description": "Interrupt status per pin, write 1 to clear",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "PINS",
+          "lsb": 0,
+          "width": 32,
+          "access": "W1C",
+          "reset": "0x0"
+        }
+      ]
     },
     {
       "name": "OUT_SET",
-      "offset": "0x1C",
+      "offset": "0x01C",
       "access": "WO",
-      "description": "Set bits in DATA_OUT"
+      "description": "Write 1 to set bits of DATA_OUT",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "PINS",
+          "lsb": 0,
+          "width": 32,
+          "access": "WO",
+          "reset": "0x0"
+        }
+      ]
     },
     {
       "name": "OUT_CLR",
-      "offset": "0x20",
+      "offset": "0x020",
       "access": "WO",
-      "description": "Clear bits in DATA_OUT"
+      "description": "Write 1 to clear bits of DATA_OUT",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "PINS",
+          "lsb": 0,
+          "width": 32,
+          "access": "WO",
+          "reset": "0x0"
+        }
+      ]
     }
   ],
   "parameters": [
