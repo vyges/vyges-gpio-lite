@@ -1,0 +1,50 @@
+# The registers of this block. The list in vyges-metadata.json is made from this file, and a test holds it against the RTL.
+[params]
+NUM_PINS = 32
+[reg.DATA_OUT]
+at = 0x00
+access = "RW"
+text = "Output data, one bit per pin"
+bits.PINS = [0, "NUM_PINS", "RW", 0]
+[reg.DATA_IN]
+at = 0x04
+access = "RO"
+live = true
+text = "Input data, one bit per pin, synchronized with two flip-flops"
+bits.PINS = [0, "NUM_PINS", "RO", 0]
+[reg.DIR]
+at = 0x08
+access = "RW"
+text = "Direction per pin: 1 output, 0 input"
+bits.PINS = [0, "NUM_PINS", "RW", 0]
+[reg.INTR_EN]
+at = 0x0c
+access = "RW"
+text = "Interrupt enable per pin"
+bits.PINS = [0, "NUM_PINS", "RW", 0]
+[reg.INTR_RISE]
+at = 0x10
+access = "RW"
+text = "Rising edge interrupt enable per pin"
+bits.PINS = [0, "NUM_PINS", "RW", 0]
+[reg.INTR_FALL]
+at = 0x14
+access = "RW"
+text = "Falling edge interrupt enable per pin"
+bits.PINS = [0, "NUM_PINS", "RW", 0]
+[reg.INTR_ST]
+at = 0x18
+access = "W1C"
+live = true
+text = "Interrupt status per pin, write 1 to clear"
+bits.PINS = [0, "NUM_PINS", "W1C", 0]
+[reg.OUT_SET]
+at = 0x1c
+access = "WO"
+text = "Write 1 to set bits of DATA_OUT"
+bits.PINS = [0, "NUM_PINS", "WO", 0]
+[reg.OUT_CLR]
+at = 0x20
+access = "WO"
+text = "Write 1 to clear bits of DATA_OUT"
+bits.PINS = [0, "NUM_PINS", "WO", 0]
