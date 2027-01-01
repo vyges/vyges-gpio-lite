@@ -224,16 +224,21 @@ module gpio_lite
     end
   end
 
-  assign tl_o.d_valid  = rsp_valid_q;
-  assign tl_o.d_opcode = rsp_we_q ? AccessAck : AccessAckData;
-  assign tl_o.d_param  = '0;
-  assign tl_o.d_size   = rsp_size_q;
-  assign tl_o.d_source = rsp_source_q;
-  assign tl_o.d_sink   = '0;
-  assign tl_o.d_data   = rsp_data_q;
-  assign tl_o.d_user   = '0;
-  assign tl_o.d_error  = rsp_error_q;
-  assign tl_o.a_ready  = tl_a_ready;
+  // The check bits of the answer: a host that looks at them takes an answer without them for a bus error.
+  tl_d2h_t rsp;
+  always_comb begin
+    rsp                  = '0;
+    rsp.a_ready          = tl_a_ready;
+    rsp.d_valid          = rsp_valid_q;
+    rsp.d_opcode         = rsp_we_q ? AccessAck : AccessAckData;
+    rsp.d_size           = rsp_size_q;
+    rsp.d_source         = rsp_source_q;
+    rsp.d_data           = rsp_data_q;
+    rsp.d_error          = rsp_error_q;
+    tl_o                 = rsp;
+    tl_o.d_user.rsp_intg  = get_rsp_intg(rsp);
+    tl_o.d_user.data_intg = get_data_intg(rsp_data_q);
+  end
 
 endmodule
 

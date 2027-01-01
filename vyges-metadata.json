@@ -2,14 +2,14 @@
   "$schema": "https://vyges.com/schema/v1/vyges-metadata.schema.json",
   "name": "vyges-gpio-lite",
   "x-version": "1.0.0",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Lightweight GPIO peripheral with native TL-UL slave interface. 32-pin configurable, per-pin direction control, per-pin edge interrupt support. No OpenTitan RACL or lifecycle dependencies.",
   "category": "peripheral",
   "license": "Apache-2.0",
   "owner": "Vyges Inc.",
   "maturity": "development",
   "created": "2026-03-28T01:33:54Z",
-  "updated": "2027-01-01T18:21:46Z",
+  "updated": "2027-01-01T20:59:57Z",
   "target": [
     "asic",
     "fpga"
